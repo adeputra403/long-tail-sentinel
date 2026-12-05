@@ -1,0 +1,891 @@
+{
+  "agent": "long-tail-sentinel",
+  "alerts": [
+    {
+      "kind": "price_move",
+      "message": "$HIPER moved +30.3% in 24h (threshold \u00b125%)",
+      "mint": "AFXXAzNTxCbU2mVwYsCL3kUJD1bo3gqpoo51SQg5pump",
+      "severity": "MEDIUM",
+      "symbol": "$HIPER"
+    }
+  ],
+  "as_of": "2026-12-05T07:42:53Z",
+  "feed": "sample_bundle",
+  "mode": "sample",
+  "pools": [
+    {
+      "pool": {
+        "_as_of": "2026-12-05T07:42:53Z",
+        "base_token_mint": "63YLDiJkrHRL1STWBvmS22EMxPDpdeKQ82MNSrGCpump",
+        "base_token_price_usd": "0.0000046148299445891531438999107579137017755004524115812909141784996",
+        "dex": "pump-fun",
+        "fdv_usd": "1798.554941",
+        "pool_address": "HqUB5DU5LCgKPkb5GpHrQAmkLbh67qYKoKrcobf1Q1GE",
+        "pool_age_label": "2 min",
+        "pool_created_at": "2026-12-05T07:40:59Z",
+        "pool_name": "Warren / SOL",
+        "price_change_h24": "0",
+        "reserve_in_usd": "2866.97399473523",
+        "token": {
+          "categories": [],
+          "decimals": 6,
+          "developer_address": "H1XTa9jpfwE8YGCiWaAY9myhXfn7FLJsqzuAjhTNKZTi",
+          "developer_holding_percentage": "9.59",
+          "freeze_authority": "no",
+          "gt_score": 20.77922077922078,
+          "gt_score_details": {
+            "creation": 0.0,
+            "holders": 31.25,
+            "info": 40.0,
+            "pool": 28.571,
+            "transaction": 0.0
+          },
+          "gt_verified": false,
+          "holders_count": null,
+          "is_honeypot": "unknown",
+          "mint_authority": "no",
+          "name": "Warren Currency",
+          "symbol": "Warren"
+        },
+        "total_supply": "999998562.120682",
+        "txns_h24": {
+          "buyers": 1,
+          "buys": 1,
+          "sellers": 0,
+          "sells": 0,
+          "unique_traders": 1
+        },
+        "volume_usd_h24": "199.3940391605"
+      },
+      "risk": {
+        "all_flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 8,
+            "reason": "GT score 20.8/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 7,
+            "reason": "Developer holds 9.59% of supply"
+          },
+          {
+            "code": "holder_concentration",
+            "points": 0,
+            "reason": "Top-holder data unavailable \u2014 concentration unverified"
+          },
+          {
+            "code": "liquidity_vs_fdv",
+            "points": 0,
+            "reason": "Liquidity is 159.4% of FDV"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          },
+          {
+            "code": "tax",
+            "points": 0,
+            "reason": "Buy/sell tax unknown (needs Analyst megafilter)"
+          }
+        ],
+        "band": "MODERATE",
+        "confidence": "MEDIUM",
+        "coverage": 0.67,
+        "flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 8,
+            "reason": "GT score 20.8/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 7,
+            "reason": "Developer holds 9.59% of supply"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          }
+        ],
+        "score": 25
+      },
+      "token": {
+        "gt_score": 20.77922077922078,
+        "name": "Warren Currency",
+        "symbol": "Warren"
+      }
+    },
+    {
+      "pool": {
+        "_as_of": "2026-12-05T07:42:53Z",
+        "base_token_mint": "DdzeypSG8R1Cs4yiteBNkX56nL94Q6uPSP6WLGwLMAWJ",
+        "base_token_price_usd": "0.0000000020747924313607968834091455877470918270042199261512141399234298",
+        "dex": "meteora-damm-v2",
+        "fdv_usd": "2.074792431",
+        "pool_address": "EJdRU8gpdc3KxcgbftHUyXx6SmsYe7YePYxFzYzHf3Kj",
+        "pool_age_label": "2 min",
+        "pool_created_at": "2026-12-05T07:40:48Z",
+        "pool_name": "PANIC / SOL",
+        "price_change_h24": "41.451",
+        "reserve_in_usd": "0.9574",
+        "token": {
+          "categories": [],
+          "decimals": 6,
+          "developer_address": "4BP4B2xPvrKsfhF6VkFiZerqT6zo6ryUHRCvDtNqBaCS",
+          "developer_holding_percentage": "8.24",
+          "freeze_authority": "no",
+          "gt_score": 48.311688311688314,
+          "gt_score_details": {
+            "creation": 0.0,
+            "holders": 62.5,
+            "info": 40.0,
+            "pool": 54.286,
+            "transaction": 0.0
+          },
+          "gt_verified": false,
+          "holders_count": null,
+          "is_honeypot": "unknown",
+          "mint_authority": "no",
+          "name": "Global Crypto Fear",
+          "symbol": "PANIC"
+        },
+        "total_supply": "1000000000",
+        "txns_h24": {
+          "buyers": 4,
+          "buys": 4,
+          "sellers": 2,
+          "sells": 2,
+          "unique_traders": 5
+        },
+        "volume_usd_h24": "0.1349717622"
+      },
+      "risk": {
+        "all_flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 5,
+            "reason": "GT score 48.3/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 7,
+            "reason": "Developer holds 8.24% of supply"
+          },
+          {
+            "code": "holder_concentration",
+            "points": 0,
+            "reason": "Top-holder data unavailable \u2014 concentration unverified"
+          },
+          {
+            "code": "liquidity_vs_fdv",
+            "points": 0,
+            "reason": "Liquidity is 46.1% of FDV"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          },
+          {
+            "code": "tax",
+            "points": 0,
+            "reason": "Buy/sell tax unknown (needs Analyst megafilter)"
+          }
+        ],
+        "band": "LOW",
+        "confidence": "MEDIUM",
+        "coverage": 0.67,
+        "flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 5,
+            "reason": "GT score 48.3/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 7,
+            "reason": "Developer holds 8.24% of supply"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          }
+        ],
+        "score": 22
+      },
+      "token": {
+        "gt_score": 48.311688311688314,
+        "name": "Global Crypto Fear",
+        "symbol": "PANIC"
+      }
+    },
+    {
+      "pool": {
+        "_as_of": "2026-12-05T07:42:53Z",
+        "base_token_mint": "6uZCVumCka3shrx4AgrCscPKV3Gg7dde1G66MLARpump",
+        "base_token_price_usd": "0.00000164700245452724078186112258015009051145297502581015511166998183",
+        "dex": "pump-fun",
+        "fdv_usd": "3294.00491",
+        "pool_address": "FP6uM64s6tzjjMZrCei4oaC2aZ5gGCkeuVMtBk5Q39tf",
+        "pool_age_label": "2 min",
+        "pool_created_at": "2026-12-05T07:41:01Z",
+        "pool_name": "quentin / SOL",
+        "price_change_h24": "0",
+        "reserve_in_usd": "1331.7147",
+        "token": {
+          "categories": [
+            "Pump Fun"
+          ],
+          "decimals": 6,
+          "developer_address": "93RkuZ55JYvQe1xj1ua7nQTFRuGVXFg485CEqWZtkimr",
+          "developer_holding_percentage": "1.12",
+          "freeze_authority": "no",
+          "gt_score": 44.15584415584416,
+          "gt_score_details": {
+            "creation": 0.0,
+            "holders": 62.5,
+            "info": 40.0,
+            "pool": 42.857,
+            "transaction": 0.0
+          },
+          "gt_verified": false,
+          "holders_count": null,
+          "is_honeypot": "unknown",
+          "mint_authority": "no",
+          "name": "quentin",
+          "symbol": "quentin"
+        },
+        "total_supply": "2000000000",
+        "txns_h24": {
+          "buyers": 1,
+          "buys": 1,
+          "sellers": 0,
+          "sells": 0,
+          "unique_traders": 1
+        },
+        "volume_usd_h24": "37.0428314415"
+      },
+      "risk": {
+        "all_flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 6,
+            "reason": "GT score 44.2/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 3,
+            "reason": "Developer holds 1.12% of supply"
+          },
+          {
+            "code": "holder_concentration",
+            "points": 0,
+            "reason": "Top-holder data unavailable \u2014 concentration unverified"
+          },
+          {
+            "code": "liquidity_vs_fdv",
+            "points": 0,
+            "reason": "Liquidity is 40.4% of FDV"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          },
+          {
+            "code": "tax",
+            "points": 0,
+            "reason": "Buy/sell tax unknown (needs Analyst megafilter)"
+          }
+        ],
+        "band": "LOW",
+        "confidence": "MEDIUM",
+        "coverage": 0.67,
+        "flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 6,
+            "reason": "GT score 44.2/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 3,
+            "reason": "Developer holds 1.12% of supply"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          }
+        ],
+        "score": 19
+      },
+      "token": {
+        "gt_score": 44.15584415584416,
+        "name": "quentin",
+        "symbol": "quentin"
+      }
+    },
+    {
+      "pool": {
+        "_as_of": "2026-12-05T07:42:53Z",
+        "base_token_mint": "cVVrjjVxiYYUpMsRzwc6P9XcJRokn7jJDnH92v1pump",
+        "base_token_price_usd": "0.00000162581071845328138589828604393456572689809852771639039875842932",
+        "dex": "pump-fun",
+        "fdv_usd": "1625.810718",
+        "pool_address": "4sFdUYdr2MjX9pw3z6usLp4AMEWfkGWQ1zCDuPCAPPLY",
+        "pool_age_label": "2 min",
+        "pool_created_at": "2026-12-05T07:41:01Z",
+        "pool_name": "BROT / SOL",
+        "price_change_h24": "0.496",
+        "reserve_in_usd": "1291.7321",
+        "token": {
+          "categories": [
+            "Pump Fun"
+          ],
+          "decimals": 6,
+          "developer_address": "F88xBCcFmacZuMhe17eDWdsqKNEWsiCMqfCUfgwLi9RS",
+          "developer_holding_percentage": "0.0",
+          "freeze_authority": "no",
+          "gt_score": 19.74025974025974,
+          "gt_score_details": {
+            "creation": 0.0,
+            "holders": 31.25,
+            "info": 20.0,
+            "pool": 28.571,
+            "transaction": 0.0
+          },
+          "gt_verified": false,
+          "holders_count": null,
+          "is_honeypot": "unknown",
+          "mint_authority": "no",
+          "name": "BRAINROT",
+          "symbol": "BROT"
+        },
+        "total_supply": "1000000000",
+        "txns_h24": {
+          "buyers": 2,
+          "buys": 2,
+          "sellers": 0,
+          "sells": 0,
+          "unique_traders": 2
+        },
+        "volume_usd_h24": "8.5797526731"
+      },
+      "risk": {
+        "all_flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 8,
+            "reason": "GT score 19.7/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 0,
+            "reason": "Developer holds 0.00% of supply"
+          },
+          {
+            "code": "holder_concentration",
+            "points": 0,
+            "reason": "Top-holder data unavailable \u2014 concentration unverified"
+          },
+          {
+            "code": "liquidity_vs_fdv",
+            "points": 0,
+            "reason": "Liquidity is 79.5% of FDV"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          },
+          {
+            "code": "tax",
+            "points": 0,
+            "reason": "Buy/sell tax unknown (needs Analyst megafilter)"
+          }
+        ],
+        "band": "LOW",
+        "confidence": "MEDIUM",
+        "coverage": 0.67,
+        "flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 8,
+            "reason": "GT score 19.7/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          }
+        ],
+        "score": 18
+      },
+      "token": {
+        "gt_score": 19.74025974025974,
+        "name": "BRAINROT",
+        "symbol": "BROT"
+      }
+    },
+    {
+      "pool": {
+        "_as_of": "2026-12-05T07:42:53Z",
+        "base_token_mint": "AFXXAzNTxCbU2mVwYsCL3kUJD1bo3gqpoo51SQg5pump",
+        "base_token_price_usd": "0.00000210998952737316234880786654794578007842897473145435431676952",
+        "dex": "pump-fun",
+        "fdv_usd": "4219.979054",
+        "pool_address": "3jSN5EHk4eDontCUX89YY55poEKP7NhTf1a3VgEAXeDs",
+        "pool_age_label": "2 min",
+        "pool_created_at": "2026-12-05T07:41:03Z",
+        "pool_name": "$HIPER / SOL",
+        "price_change_h24": "30.317",
+        "reserve_in_usd": "1487.2001",
+        "token": {
+          "categories": [
+            "Pump Fun"
+          ],
+          "decimals": 6,
+          "developer_address": "3ekX3FqtR6yhohn3MGhnMQFX4R9mpeVAjNonbnzhgUNn",
+          "developer_holding_percentage": "0.22",
+          "freeze_authority": "no",
+          "gt_score": 19.74025974025974,
+          "gt_score_details": {
+            "creation": 0.0,
+            "holders": 31.25,
+            "info": 20.0,
+            "pool": 28.571,
+            "transaction": 0.0
+          },
+          "gt_verified": false,
+          "holders_count": null,
+          "is_honeypot": "unknown",
+          "mint_authority": "no",
+          "name": "BTC2 HiPER",
+          "symbol": "$HIPER"
+        },
+        "total_supply": "2000000000",
+        "txns_h24": {
+          "buyers": 2,
+          "buys": 2,
+          "sellers": 0,
+          "sells": 0,
+          "unique_traders": 2
+        },
+        "volume_usd_h24": "8.1952296656"
+      },
+      "risk": {
+        "all_flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 8,
+            "reason": "GT score 19.7/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 0,
+            "reason": "Developer holds 0.22% of supply"
+          },
+          {
+            "code": "holder_concentration",
+            "points": 0,
+            "reason": "Top-holder data unavailable \u2014 concentration unverified"
+          },
+          {
+            "code": "liquidity_vs_fdv",
+            "points": 0,
+            "reason": "Liquidity is 35.2% of FDV"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          },
+          {
+            "code": "tax",
+            "points": 0,
+            "reason": "Buy/sell tax unknown (needs Analyst megafilter)"
+          }
+        ],
+        "band": "LOW",
+        "confidence": "MEDIUM",
+        "coverage": 0.67,
+        "flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority revoked \u2014 supply cannot be changed this way"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 8,
+            "reason": "GT score 19.7/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          }
+        ],
+        "score": 18
+      },
+      "token": {
+        "gt_score": 19.74025974025974,
+        "name": "BTC2 HiPER",
+        "symbol": "$HIPER"
+      }
+    },
+    {
+      "pool": {
+        "_as_of": "2026-12-05T07:42:53Z",
+        "base_token_mint": "4ZfsauqZ8uiYodVfNQwMqzqQakcjby1EDGns817CU1Nr",
+        "base_token_price_usd": "0.00007411469079733894912922674307221766110634371251618546491179509",
+        "dex": "fluxbeam",
+        "fdv_usd": "72161.7992041751",
+        "pool_address": "4LZt5BmUr6d4jZqmxKx2Xpx4b34NNHbnm2YULXvd7ybW",
+        "pool_age_label": "2 min",
+        "pool_created_at": "2026-12-05T07:40:52Z",
+        "pool_name": "CC / SOL",
+        "price_change_h24": "0",
+        "reserve_in_usd": "72695.3471977254",
+        "token": {
+          "categories": [],
+          "decimals": 6,
+          "developer_address": null,
+          "developer_holding_percentage": null,
+          "freeze_authority": null,
+          "gt_score": 36.88311688311688,
+          "gt_score_details": {
+            "creation": 0.0,
+            "holders": 62.5,
+            "info": 40.0,
+            "pool": 22.857,
+            "transaction": 0.0
+          },
+          "gt_verified": false,
+          "holders_count": null,
+          "is_honeypot": "unknown",
+          "mint_authority": null,
+          "name": "Canton Network",
+          "symbol": "CC"
+        },
+        "total_supply": "996240351.966885",
+        "txns_h24": {
+          "buyers": 1,
+          "buys": 1,
+          "sellers": 0,
+          "sells": 0,
+          "unique_traders": 1
+        },
+        "volume_usd_h24": "15.8755958242"
+      },
+      "risk": {
+        "all_flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority unknown \u2014 could not verify from data"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority unknown \u2014 could not verify from data"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 6,
+            "reason": "GT score 36.9/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "developer_holding",
+            "points": 0,
+            "reason": "Developer holding unknown"
+          },
+          {
+            "code": "holder_concentration",
+            "points": 0,
+            "reason": "Top-holder data unavailable \u2014 concentration unverified"
+          },
+          {
+            "code": "liquidity_vs_fdv",
+            "points": 0,
+            "reason": "Liquidity is 100.7% of FDV"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          },
+          {
+            "code": "tax",
+            "points": 0,
+            "reason": "Buy/sell tax unknown (needs Analyst megafilter)"
+          }
+        ],
+        "band": "LOW",
+        "confidence": "LOW",
+        "coverage": 0.33,
+        "flags": [
+          {
+            "code": "mint_authority",
+            "points": 0,
+            "reason": "Mint authority unknown \u2014 could not verify from data"
+          },
+          {
+            "code": "freeze_authority",
+            "points": 0,
+            "reason": "Freeze authority unknown \u2014 could not verify from data"
+          },
+          {
+            "code": "honeypot",
+            "points": 0,
+            "reason": "Honeypot status unknown \u2014 no check result"
+          },
+          {
+            "code": "gt_score",
+            "points": 6,
+            "reason": "GT score 36.9/100 (CoinGecko trust score)"
+          },
+          {
+            "code": "pool_age",
+            "points": 10,
+            "reason": "Pool created 2 min ago \u2014 brand new, unproven"
+          }
+        ],
+        "score": 16
+      },
+      "token": {
+        "gt_score": 36.88311688311688,
+        "name": "Canton Network",
+        "symbol": "CC"
+      }
+    }
+  ],
+  "sources": {
+    "pools": "Bundled sample captured from GeckoTerminal (CoinGecko onchain) + Solana public RPC",
+    "prices": "Bundled sample (GeckoTerminal simple prices)",
+    "wallet": "Solana public RPC getTokenAccountsByOwner"
+  },
+  "version": "0.1.0",
+  "wallet": {
+    "address": "3ekX3FqtR6yhohn3MGhnMQFX4R9mpeVAjNonbnzhgUNn",
+    "holding_count": 3,
+    "holdings": [
+      {
+        "amount": "0.253558",
+        "decimals": 6,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "name": "USD Coin",
+        "price_usd": "1.000019592984036658306363250741200056135506",
+        "symbol": "USDC",
+        "value_usd": 0.2535629679578464
+      },
+      {
+        "amount": "0.00008212",
+        "decimals": 9,
+        "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+        "name": "Helius Staked SOL",
+        "price_usd": "69.304491191322039630552437430085932990838836",
+        "symbol": "hSOL",
+        "value_usd": 0.005691284816631366
+      },
+      {
+        "amount": "0",
+        "decimals": 8,
+        "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "name": "Wrapped BTC (Wormhole)",
+        "price_usd": "45027.3321079739870997790683197026502278884452",
+        "symbol": "WBTC",
+        "value_usd": 0.0
+      }
+    ],
+    "top_holding_share_pct": 97.8,
+    "total_value_usd": 0.26
+  },
+  "watchlist": [
+    {
+      "fdv_usd": null,
+      "mint": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "price_change_h24": null,
+      "price_usd": "55.337730583040335096827280208",
+      "reserve_in_usd": null,
+      "symbol": "SOL",
+      "volume_usd_h24": null
+    },
+    {
+      "fdv_usd": null,
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "price_change_h24": null,
+      "price_usd": "1.000019592984036658306363250741200056135506",
+      "reserve_in_usd": null,
+      "symbol": "USDC",
+      "volume_usd_h24": null
+    },
+    {
+      "fdv_usd": null,
+      "mint": "AFXXAzNTxCbU2mVwYsCL3kUJD1bo3gqpoo51SQg5pump",
+      "name": "BTC2 HiPER",
+      "price_change_h24": "30.317",
+      "price_usd": "0.0000018840153555095158314790131419298666929846427940825200773607042",
+      "reserve_in_usd": null,
+      "symbol": "$HIPER",
+      "volume_usd_h24": null
+    }
+  ]
+}
