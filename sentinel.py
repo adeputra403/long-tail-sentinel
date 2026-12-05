@@ -137,6 +137,30 @@ def fmt_pct(value):
         return "n/a"
 
 
+def _as_list(value):
+    """Normalize a JSON:API `data` member to a list.
+
+    CoinGecko usually returns a list, but some endpoints return a single
+    resource object (dict) for a token, or null/[] when a fresh token has
+    no data yet. Slicing or iterating the raw value would crash.
+    """
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, dict):
+        return [value]
+    return []
+
+
+def _data_attrs(data):
+    """Attributes of a single-resource `data` member, or {} when absent."""
+    item = (data or {}).get("data")
+    if isinstance(item, dict):
+        return item.get("attributes") or {}
+    return {}
+
+
 # ---------------------------------------------------------------- CoinGecko client
 class CoinGecko:
     """CoinGecko API (Demo or Pro/Analyst) + keyless GeckoTerminal fallback.
@@ -164,19 +188,17 @@ class CoinGecko:
             data, status = self._get(
                 "/onchain/pools/megafilter?page=1&networks=solana"
                 "&sort=pool_created_at_desc&include=base_token,quote_token,dex")
-            if data and data.get("data"):
+            if data and _as_list(data.get("data")):
                 return self._normalize_megafilter(data), "megafilter"
         data, status = self._get("/onchain/networks/solana/new_pools?page=1")
-        if data and data.get("data"):
-            return self._normalize_pools(data["data"]), "new_pools"
+        if data and _as_list(data.get("data")):
+            return self._normalize_pools(_as_list(data["data"])), "new_pools"
         return [], "none"
 
     def token_info(self, mint):
         """Security + trust data for one token (GT score, authorities, honeypot)."""
         data, _ = self._get(f"/onchain/networks/solana/tokens/{mint}/info")
-        if data and data.get("data"):
-            return data["data"]["attributes"]
-        return None
+        return _data_attrs(data) or None
 
     def token_prices(self, mints):
         """Current USD price per mint (up to 30 per call)."""
@@ -186,7 +208,7 @@ class CoinGecko:
             data, _ = self._get(
                 f"/onchain/simple/networks/solana/token_price/{chunk}")
             if data:
-                attrs = (data.get("data") or {}).get("attributes") or {}
+                attrs = _data_attrs(data)
                 out.update(attrs.get("token_prices") or {})
         return out
 
@@ -196,9 +218,9 @@ class CoinGecko:
             f"/onchain/networks/solana/tokens/{mint}?include=top_pools")
         if not data:
             return None
-        included = data.get("included") or []
+        included = _as_list(data.get("included"))
         for item in included:
-            if item.get("type") == "pool":
+            if isinstance(item, dict) and item.get("type") == "pool":
                 a = item.get("attributes") or {}
                 return {
                     "pool_address": a.get("address"),
@@ -213,17 +235,17 @@ class CoinGecko:
         """Top holders (Analyst). Returns list of {address, percentage} or None."""
         data, _ = self._get(
             f"/onchain/networks/solana/tokens/{mint}/top_holders")
-        if not data or not data.get("data"):
-            return None
         holders = []
-        for h in data["data"][:limit]:
+        for h in _as_list((data or {}).get("data"))[:limit]:
+            if not isinstance(h, dict):
+                continue
             a = h.get("attributes") or {}
             holders.append({
                 "address": a.get("address"),
                 "percentage": a.get("percentage"),
                 "amount": a.get("amount"),
             })
-        return holders
+        return holders or None
 
     @staticmethod
     def _normalize_pools(items):
@@ -250,8 +272,13 @@ class CoinGecko:
     @staticmethod
     def _normalize_megafilter(data):
         pools = []
-        included = {i["id"]: i for i in data.get("included", [])}
-        for p in data.get("data", []):
+        included = {}
+        for i in _as_list(data.get("included")):
+            if isinstance(i, dict) and i.get("id"):
+                included[i["id"]] = i
+        for p in _as_list(data.get("data")):
+            if not isinstance(p, dict):
+                continue
             a = p.get("attributes") or {}
             rel = p.get("relationships") or {}
             base_id = ((rel.get("base_token") or {}).get("data") or {}).get("id", "")
@@ -877,7 +904,7 @@ def run_scan(mode, out_dir, config, bundle_path, max_pools):
             data, _ = http_get_json(
                 GT_BASE + "/simple/networks/solana/token_price/" + ",".join(mints))
             if data:
-                prices = ((data.get("data") or {}).get("attributes") or {}).get("token_prices", {})
+                prices = (_data_attrs(data)).get("token_prices", {})
         watchlist = []
         for w in config.get("watchlist", []):
             top = cg.token_top_pool(w["mint"]) or {}
@@ -964,14 +991,14 @@ def run_wallet(address, mode, out_dir, bundle_path):
             data, _ = http_get_json(
                 GT_BASE + "/simple/networks/solana/token_price/" + ",".join(mints[:30]))
             if data:
-                prices = ((data.get("data") or {}).get("attributes") or {}).get("token_prices", {})
+                prices = (_data_attrs(data)).get("token_prices", {})
         memo = wallet_memo(address, prices)
         # enrich with names via single-token lookups (best effort)
         for h in memo["holdings"]:
             data, _ = http_get_json(
                 GT_BASE + "/networks/solana/tokens/" + h["mint"])
-            if data and data.get("data"):
-                a = data["data"]["attributes"]
+            a = _data_attrs(data)
+            if a:
                 h["symbol"] = a.get("symbol")
                 h["name"] = a.get("name")
         as_of = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
