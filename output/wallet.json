@@ -1,0 +1,35 @@
+{
+  "address": "3ekX3FqtR6yhohn3MGhnMQFX4R9mpeVAjNonbnzhgUNn",
+  "holding_count": 3,
+  "holdings": [
+    {
+      "amount": "0.253558",
+      "decimals": 6,
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "price_usd": "1.000019592984036658306363250741200056135506",
+      "symbol": "USDC",
+      "value_usd": 0.2535629679578464
+    },
+    {
+      "amount": "0.00008212",
+      "decimals": 9,
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+      "name": "Helius Staked SOL",
+      "price_usd": "69.304491191322039630552437430085932990838836",
+      "symbol": "hSOL",
+      "value_usd": 0.005691284816631366
+    },
+    {
+      "amount": "0",
+      "decimals": 8,
+      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "name": "Wrapped BTC (Wormhole)",
+      "price_usd": "45027.3321079739870997790683197026502278884452",
+      "symbol": "WBTC",
+      "value_usd": 0.0
+    }
+  ],
+  "top_holding_share_pct": 97.8,
+  "total_value_usd": 0.26
+}
