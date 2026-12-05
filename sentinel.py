@@ -161,6 +161,23 @@ def _data_attrs(data):
     return {}
 
 
+def _txns_total(value):
+    """Total transactions from a transactions-window object.
+
+    CoinGecko returns the 24h window as {"buys": n, "sells": n, ...};
+    some feeds return a plain number already.
+    """
+    if isinstance(value, (int, float)):
+        return value
+    if isinstance(value, dict):
+        buys = _num(value.get("buys"))
+        sells = _num(value.get("sells"))
+        if buys is None and sells is None:
+            return None
+        return (buys or 0) + (sells or 0)
+    return None
+
+
 # ---------------------------------------------------------------- CoinGecko client
 class CoinGecko:
     """CoinGecko API (Demo or Pro/Analyst) + keyless GeckoTerminal fallback.
@@ -265,7 +282,7 @@ class CoinGecko:
                 "reserve_in_usd": a.get("reserve_in_usd"),
                 "volume_usd_h24": (a.get("volume_usd") or {}).get("h24"),
                 "price_change_h24": (a.get("price_change_percentage") or {}).get("h24"),
-                "txns_h24": (a.get("transactions") or {}).get("h24"),
+                "txns_h24": _txns_total((a.get("transactions") or {}).get("h24")),
             })
         return pools
 
@@ -292,9 +309,14 @@ class CoinGecko:
                 "base_token_price_usd": a.get("base_token_price_usd"),
                 "fdv_usd": a.get("fdv_usd"),
                 "reserve_in_usd": a.get("reserve_in_usd"),
-                "volume_usd_h24": a.get("h24_volume_usd"),
-                "price_change_h24": a.get("h24_price_change_percentage"),
-                "txns_h24": a.get("h24_tx_count"),
+                # Megafilter nests 24h figures under volume_usd /
+                # price_change_percentage / transactions (flat h24_* keys
+                # do not exist in this feed — verified 2026-12-05).
+                "volume_usd_h24": ((a.get("volume_usd") or {}).get("h24")
+                                   or a.get("h24_volume_usd")),
+                "price_change_h24": ((a.get("price_change_percentage") or {}).get("h24")
+                                      or a.get("h24_price_change_percentage")),
+                "txns_h24": _txns_total((a.get("transactions") or {}).get("h24")),
                 "buy_tax_pct": a.get("buy_tax_percentage"),
                 "sell_tax_pct": a.get("sell_tax_percentage"),
                 "base_token_name": (base.get("attributes") or {}).get("name"),
@@ -430,6 +452,7 @@ def score_token(pool, info, top10_pct=None):
 
     reserve = _num(pool.get("reserve_in_usd"))
     fdv = _num(pool.get("fdv_usd"))
+    volume = _num(pool.get("volume_usd_h24"))
     if reserve is not None and fdv not in (None, 0):
         ratio = reserve / fdv * 100
         if ratio < 1:
@@ -438,6 +461,27 @@ def score_token(pool, info, top10_pct=None):
             pts, why = 5, "Liquidity is %.2f%% of FDV — thin market" % ratio
         else:
             pts, why = 0, "Liquidity is %.1f%% of FDV" % ratio
+        flags.append({"code": "liquidity_vs_fdv", "points": pts, "reason": why})
+        seen += 1
+    elif reserve is not None:
+        # FDV is not reported yet for very fresh pools: judge liquidity on
+        # reserve depth, plus 24h trading volume when available.
+        if reserve < 1000:
+            pts, why = 10, ("Liquidity only %s (FDV unavailable — "
+                            "judged on reserve alone)" % fmt_usd(reserve))
+        elif reserve < 10000:
+            pts, why = 5, ("Liquidity %s (FDV unavailable — "
+                           "judged on reserve alone)" % fmt_usd(reserve))
+        else:
+            pts, why = 0, ("Liquidity %s (FDV unavailable — "
+                           "judged on reserve alone)" % fmt_usd(reserve))
+        if volume is not None and volume < 100:
+            # Deep reserve but (almost) no trading in 24h: illiquid in
+            # practice, whatever the reserve says.
+            pts = max(pts, 5)
+            why += "; 24h volume only %s — barely traded" % fmt_usd(volume)
+        elif volume is not None:
+            why += "; 24h volume %s" % fmt_usd(volume)
         flags.append({"code": "liquidity_vs_fdv", "points": pts, "reason": why})
         seen += 1
     else:
@@ -815,6 +859,42 @@ def _pool_view(pool, info, score, as_of):
     return {"pool": pool, "token": token, "risk": score}
 
 
+def dedup_pools(pools):
+    """One pool per base token mint.
+
+    The same token often has several pools (multiple DEXes / quote
+    tokens); scoring each one separately floods the dashboard with
+    duplicates. Keep the deepest pool (highest reserve), tie-break by
+    newest pool, then by pool address for determinism. Pools without a
+    mint are kept as-is, keyed by pool address. Feed order is kept.
+    """
+    best = {}
+    order = []
+    for p in pools:
+        if not isinstance(p, dict):
+            continue
+        mint = p.get("base_token_mint") or ""
+        key = mint if mint else "addr:" + str(p.get("pool_address") or "")
+        cur = best.get(key)
+        if cur is None:
+            best[key] = p
+            order.append(key)
+            continue
+        res_new = _num(p.get("reserve_in_usd")) or 0
+        res_cur = _num(cur.get("reserve_in_usd")) or 0
+        if res_new > res_cur:
+            best[key] = p
+        elif res_new == res_cur:
+            ts_new = parse_ts(p.get("pool_created_at")) or 0
+            ts_cur = parse_ts(cur.get("pool_created_at")) or 0
+            if (ts_new > ts_cur
+                    or (ts_new == ts_cur
+                        and str(p.get("pool_address") or "")
+                        > str(cur.get("pool_address") or ""))):
+                best[key] = p
+    return [best[k] for k in order]
+
+
 def run_scan(mode, out_dir, config, bundle_path, max_pools):
     os.makedirs(out_dir, exist_ok=True)
     alerts_cfg = config.get("alerts", {})
@@ -884,6 +964,7 @@ def run_scan(mode, out_dir, config, bundle_path, max_pools):
         cg = CoinGecko(api_key=os.environ.get("COINGECKO_API_KEY"),
                        plan=os.environ.get("COINGECKO_API_PLAN", "demo"))
         pools, feed = cg.new_pools(limit=max_pools)
+        pools = dedup_pools(pools)
         as_of = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         pool_views = []
         for pool in pools[:max_pools]:
