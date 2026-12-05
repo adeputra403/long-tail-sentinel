@@ -54,7 +54,7 @@ back to a CoinGecko onchain call (see `report.json` → `sources`):
 
 | Call | What it feeds |
 |---|---|
-| `GET /onchain/pools/megafilter` (Analyst plan) | New Solana pools, newest first (`sort=pool_created_at_desc`), with buy/sell tax |
+| `GET /onchain/pools/megafilter` (Analyst plan) | New Solana pools, newest first (`sort=pool_created_at_desc`) |
 | `GET /onchain/networks/solana/new_pools` (Demo plan) | Same feed when no Analyst key is available |
 | `GET /onchain/networks/solana/tokens/{mint}/info` | GT score, mint/freeze authority, honeypot flag, developer holding |
 | `GET /onchain/networks/solana/tokens/{mint}/top_holders` (Analyst) | Top-10 holder concentration |
@@ -104,6 +104,19 @@ Fixed rules, same input → same score, every time:
 | Pool age <1h / <6h / <24h | +10 / +5 / +2 |
 | Buy/sell tax >10% / >5% | +10 / +5 |
 
+When a fresh pool reports no FDV yet, liquidity is judged on reserve
+depth instead: reserve under $1,000 scores +10, under $10,000 scores +5,
+and a 24h volume under $100 on top of a deep reserve still scores +5
+("barely traded"). One pool is kept per token mint: when the same token
+has several pools, the deepest one (highest reserve) is scored and the
+rest are dropped, so the dashboard never lists the same token twice.
+
+Buy/sell tax deserves a note: CoinGecko onchain data does not report
+buy/sell tax for Solana pools — verified against the live megafilter and
+token-info responses on 2026-12-05, neither returns any tax field — so
+the tax signal stays "unknown" and adds 0 points on Solana. The rule is
+kept in the scorer for completeness.
+
 Bands: **0–24 LOW · 25–49 MODERATE · 50–74 HIGH · 75–100 CRITICAL**
 (capped at 100). Each score also carries a **data-coverage** percentage:
 when a signal has no data, the dashboard says so instead of pretending
@@ -133,6 +146,17 @@ newest pools), applies the same rules every time, and acts on what it finds
 (alerts) — no human in the loop, no free-form LLM narration, every answer
 grounded in data with a source attached. That is the track's lens:
 *does it act reliably on its own, and are its answers grounded in data?*
+
+## Changelog
+
+- **2026-12-05 (polish, after first live test):** one pool per token mint
+  (deepest reserve wins); liquidity signal falls back to reserve depth +
+  24h volume when FDV is not reported yet; fixed the megafilter field
+  mapping — 24h volume, price change and transaction counts are nested
+  under `volume_usd` / `price_change_percentage` / `transactions`, not
+  flat `h24_*` keys; hardened `top_holders` against single-object and
+  empty responses from fresh tokens. Sample-mode output is unchanged
+  (byte-identical `report.json` / `dashboard.html`).
 
 ## Disclaimer
 
