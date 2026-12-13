@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Long-Tail Sentinel — Solana new-pool risk scan</title>
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+margin:0;background:#0d1117;color:#e6edf3}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:#8b949e;margin:0 0 18px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;
+font-weight:700;letter-spacing:.04em}
+.badge.sample{background:#1f6feb;color:#fff}
+.badge.live{background:#238636;color:#fff}
+.band{font-weight:700;padding:2px 8px;border-radius:6px;font-size:12px}
+.band.LOW{background:#238636;color:#fff}
+.band.MODERATE{background:#9e6a03;color:#fff}
+.band.HIGH{background:#da3633;color:#fff}
+.band.CRITICAL{background:#8b0000;color:#fff}
+.score{font-size:20px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th{text-align:left;color:#8b949e;border-bottom:1px solid #30363d;padding:8px 6px}
+td{border-bottom:1px solid #21262d;padding:8px 6px;vertical-align:top}
+tr:hover td{background:#161b22}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 18px;margin:16px 0}
+.kpi{display:flex;gap:16px;flex-wrap:wrap}
+.kpi div{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px 16px;min-width:120px}
+.kpi b{font-size:22px;display:block}
+.kpi span{color:#8b949e;font-size:12px}
+.alert{border-left:4px solid #da3633;background:#2a1215;padding:10px 14px;margin:8px 0;border-radius:0 8px 8px 0}
+.alert.MEDIUM{border-left-color:#d29922;background:#2a2206}
+.flag{color:#f0883e;font-size:13px}
+.muted{color:#8b949e;font-size:13px}
+details{font-size:13px;color:#c9d1d9}
+summary{cursor:pointer;color:#58a6ff}
+footer{color:#8b949e;font-size:12px;margin-top:28px;border-top:1px solid #30363d;padding-top:12px}
+a{color:#58a6ff}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>🛡 Long-Tail Sentinel</h1>
+<p class="sub">Autonomous scout for newly created Solana pools + watchlist monitor.
+<span class="badge sample">SAMPLE MODE</span> &nbsp;·&nbsp; Data as of 2026-12-05T07:42:53Z &nbsp;·&nbsp; 6 pools scanned</p>
+<div class="kpi">
+<div><b>6</b><span>pools scanned</span></div>
+<div><b>5</b><span>LOW risk</span></div>
+<div><b>1</b><span>MODERATE</span></div>
+<div><b>0</b><span>HIGH</span></div>
+<div><b>0</b><span>CRITICAL</span></div>
+<div><b>1</b><span>watchlist alerts</span></div>
+</div>
+<h2>New pools — ranked by risk score</h2>
+<table><tr><th>#</th><th>Token</th><th>Pool age</th><th>Price</th><th>FDV</th>
+<th>Liquidity</th><th>GT score</th><th>Risk score</th></tr><tr><td>1</td><td><b>Warren</b><br><span class='muted'>Warren Currency</span><br><span class='mono'>63YLDiJkrHRL</span></td><td>2 min</td><td>$4.61e-06</td><td>$1,799</td><td>$2,867</td><td>20.8</td><td><span class='score'>25</span><br><span class='band MODERATE'>Moderate risk</span><br><span class='muted'>coverage 67% · medium confidence</span><br><details><summary>why this score</summary><span class="flag">+8 — GT score 20.8/100 (CoinGecko trust score)</span><br><span class="flag">+7 — Developer holds 9.59% of supply</span><br><span class="flag">+10 — Pool created 2 min ago — brand new, unproven</span><br><span class="muted">Mint authority revoked — supply cannot be changed this way</span><br><span class="muted">Freeze authority revoked — supply cannot be changed this way</span><br><span class="muted">Honeypot status unknown — no check result</span><br><span class="muted">Top-holder data unavailable — concentration unverified</span><br><span class="muted">Liquidity is 159.4% of FDV</span><br><span class="muted">Buy/sell tax unknown (needs Analyst megafilter)</span></details></td></tr><tr><td>2</td><td><b>PANIC</b><br><span class='muted'>Global Crypto Fear</span><br><span class='mono'>DdzeypSG8R1C</span></td><td>2 min</td><td>$2.07e-09</td><td>$2.07</td><td>$0.96</td><td>48.3</td><td><span class='score'>22</span><br><span class='band LOW'>Low risk</span><br><span class='muted'>coverage 67% · medium confidence</span><br><details><summary>why this score</summary><span class="flag">+5 — GT score 48.3/100 (CoinGecko trust score)</span><br><span class="flag">+7 — Developer holds 8.24% of supply</span><br><span class="flag">+10 — Pool created 2 min ago — brand new, unproven</span><br><span class="muted">Mint authority revoked — supply cannot be changed this way</span><br><span class="muted">Freeze authority revoked — supply cannot be changed this way</span><br><span class="muted">Honeypot status unknown — no check result</span><br><span class="muted">Top-holder data unavailable — concentration unverified</span><br><span class="muted">Liquidity is 46.1% of FDV</span><br><span class="muted">Buy/sell tax unknown (needs Analyst megafilter)</span></details></td></tr><tr><td>3</td><td><b>quentin</b><br><span class='muted'>quentin</span><br><span class='mono'>6uZCVumCka3s</span></td><td>2 min</td><td>$1.65e-06</td><td>$3,294</td><td>$1,332</td><td>44.2</td><td><span class='score'>19</span><br><span class='band LOW'>Low risk</span><br><span class='muted'>coverage 67% · medium confidence</span><br><details><summary>why this score</summary><span class="flag">+6 — GT score 44.2/100 (CoinGecko trust score)</span><br><span class="flag">+3 — Developer holds 1.12% of supply</span><br><span class="flag">+10 — Pool created 2 min ago — brand new, unproven</span><br><span class="muted">Mint authority revoked — supply cannot be changed this way</span><br><span class="muted">Freeze authority revoked — supply cannot be changed this way</span><br><span class="muted">Honeypot status unknown — no check result</span><br><span class="muted">Top-holder data unavailable — concentration unverified</span><br><span class="muted">Liquidity is 40.4% of FDV</span><br><span class="muted">Buy/sell tax unknown (needs Analyst megafilter)</span></details></td></tr><tr><td>4</td><td><b>BROT</b><br><span class='muted'>BRAINROT</span><br><span class='mono'>cVVrjjVxiYYU</span></td><td>2 min</td><td>$1.63e-06</td><td>$1,626</td><td>$1,292</td><td>19.7</td><td><span class='score'>18</span><br><span class='band LOW'>Low risk</span><br><span class='muted'>coverage 67% · medium confidence</span><br><details><summary>why this score</summary><span class="flag">+8 — GT score 19.7/100 (CoinGecko trust score)</span><br><span class="flag">+10 — Pool created 2 min ago — brand new, unproven</span><br><span class="muted">Mint authority revoked — supply cannot be changed this way</span><br><span class="muted">Freeze authority revoked — supply cannot be changed this way</span><br><span class="muted">Honeypot status unknown — no check result</span><br><span class="muted">Top-holder data unavailable — concentration unverified</span><br><span class="muted">Liquidity is 79.5% of FDV</span><br><span class="muted">Buy/sell tax unknown (needs Analyst megafilter)</span></details></td></tr><tr><td>5</td><td><b>$HIPER</b><br><span class='muted'>BTC2 HiPER</span><br><span class='mono'>AFXXAzNTxCbU</span></td><td>2 min</td><td>$2.11e-06</td><td>$4,220</td><td>$1,487</td><td>19.7</td><td><span class='score'>18</span><br><span class='band LOW'>Low risk</span><br><span class='muted'>coverage 67% · medium confidence</span><br><details><summary>why this score</summary><span class="flag">+8 — GT score 19.7/100 (CoinGecko trust score)</span><br><span class="flag">+10 — Pool created 2 min ago — brand new, unproven</span><br><span class="muted">Mint authority revoked — supply cannot be changed this way</span><br><span class="muted">Freeze authority revoked — supply cannot be changed this way</span><br><span class="muted">Honeypot status unknown — no check result</span><br><span class="muted">Top-holder data unavailable — concentration unverified</span><br><span class="muted">Liquidity is 35.2% of FDV</span><br><span class="muted">Buy/sell tax unknown (needs Analyst megafilter)</span></details></td></tr><tr><td>6</td><td><b>CC</b><br><span class='muted'>Canton Network</span><br><span class='mono'>4ZfsauqZ8uiY</span></td><td>2 min</td><td>$7.41e-05</td><td>$72,162</td><td>$72,695</td><td>36.9</td><td><span class='score'>16</span><br><span class='band LOW'>Low risk</span><br><span class='muted'>coverage 33% · low confidence</span><br><details><summary>why this score</summary><span class="flag">+6 — GT score 36.9/100 (CoinGecko trust score)</span><br><span class="flag">+10 — Pool created 2 min ago — brand new, unproven</span><br><span class="muted">Mint authority unknown — could not verify from data</span><br><span class="muted">Freeze authority unknown — could not verify from data</span><br><span class="muted">Honeypot status unknown — no check result</span><br><span class="muted">Top-holder data unavailable — concentration unverified</span><br><span class="muted">Liquidity is 100.7% of FDV</span><br><span class="muted">Buy/sell tax unknown (needs Analyst megafilter)</span></details></td></tr></table>
+<p class="muted">Scores are transparent risk flags built from fixed rules over
+verifiable data — not a scam/safe verdict. A high score means "look closer",
+a low score means "no red flags found in the data we could see". Tokens with
+low data coverage are marked as such; missing data never counts as safe.</p>
+<h2>Watchlist alerts</h2><div class="alert MEDIUM"><b>$HIPER</b> — $HIPER moved +30.3% in 24h (threshold ±25%)</div>
+<h2>Watchlist</h2>
+<table><tr><th>Token</th><th>Price</th><th>24h change</th></tr><tr><td><b>SOL</b><br><span class='muted'>Wrapped SOL</span></td><td>$55.34</td><td>n/a</td></tr><tr><td><b>USDC</b><br><span class='muted'>USD Coin</span></td><td>$1.00</td><td>n/a</td></tr><tr><td><b>$HIPER</b><br><span class='muted'>BTC2 HiPER</span></td><td>$1.88e-06</td><td>+30.3%</td></tr></table>
+<h2>Wallet memo (read-only)</h2><div class='card'><p>Wallet <span class='mono'>3ekX3FqtR6yhohn3MGhnMQFX4R9mpeVAjNonbnzhgUNn</span> — 3 holdings, total value <b>$0.26</b> — top holding is 97.8% of the wallet</p><table><tr><th>Token</th><th>Amount</th><th>Price</th><th>Value</th></tr><tr><td><b>USDC</b><br><span class='mono'>EPjFWdd5AufqSSqe</span></td><td>0.253558</td><td>$1.00</td><td>$0.25</td></tr><tr><td><b>hSOL</b><br><span class='mono'>he1iusmfkpAdwvxL</span></td><td>0.00008212</td><td>$69.30</td><td>$5.69e-03</td></tr><tr><td><b>WBTC</b><br><span class='mono'>3NZ9JMVBmGAqocyb</span></td><td>0</td><td>$45,027</td><td>$0</td></tr></table></div>
+<footer>
+<p><b>How scoring works:</b> mint authority active +25 · freeze authority
+active +15 · honeypot flag +30 · GT score gap ×0.10 · developer holding
+&gt;10% +12 / &gt;5% +7 / &gt;1% +3 · top-10 holders &gt;60% +15 / &gt;40%
++10 / &gt;25% +5 · liquidity &lt;1% of FDV +10 / &lt;5% +5 · pool age
+&lt;1h +10 / &lt;6h +5 / &lt;24h +2 · buy/sell tax &gt;10% +10 / &gt;5% +5.
+Bands: 0–24 LOW · 25–49 MODERATE · 50–74 HIGH · 75–100 CRITICAL.</p>
+<p>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>
+(onchain data via GeckoTerminal) and the public Solana RPC.
+Every number links back to its source in report.json.
+This tool is for research only and is not investment advice.
+Long-Tail Sentinel is not affiliated with CoinGecko.</p>
+</footer></div></body></html>
